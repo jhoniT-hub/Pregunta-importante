@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Una pregunta importante</title>
+
+  <style>
+    /* ===== CSS: aquí se define cómo se VE todo ===== */
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;            /* ocupa toda la altura de la pantalla */
+      display: flex;                /* con estas 3 líneas se centra todo */
+      align-items: center;
+      justify-content: center;
+      background: #ffe3ea;          /* color de fondo (rosita) */
+      font-family: Georgia, "Times New Roman", serif;
+      color: #5a1f33;               /* color del texto */
+      text-align: center;
+      overflow: hidden;             /* evita barras de scroll */
+    }
+
+    .tarjeta { padding: 24px; }
+
+    #emoji { font-size: 4.5rem; }   /* tamaño del emoji */
+
+    h1 {
+      font-size: clamp(1.8rem, 6vw, 3rem);  /* tamaño del título, se adapta al celular */
+      margin: 12px 0 32px;
+    }
+
+    .botones {
+      display: flex;
+      gap: 20px;                    /* espacio entre los botones */
+      justify-content: center;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 1.2rem;
+      padding: 14px 36px;           /* tamaño interno del botón */
+      border: none;
+      border-radius: 999px;         /* bordes bien redondos */
+      cursor: pointer;              /* manito al pasar el mouse */
+    }
+
+    #si {
+      background: #d6336c;
+      color: white;
+      transition: transform 0.2s;   /* hace que crezca suavemente */
+    }
+
+    #no {
+      background: #fff;
+      color: #5a1f33;
+      border: 2px solid #5a1f33;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== HTML: aquí se define QUÉ hay en la página ===== -->
+
+  <div class="tarjeta">
+    <div id="emoji">💌</div>
+    <h1 id="pregunta">¿Yiyi,¿Quieres ser mi novia?</h1>
+
+    <div class="botones">
+      <button id="si">Sí</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <script>
+    // ===== JAVASCRIPT: aquí se define qué PASA al interactuar =====
+
+    // 1) Guardamos los elementos de la página en "cajitas" (variables)
+    const si = document.getElementById("si");
+    const no = document.getElementById("no");
+    const pregunta = document.getElementById("pregunta");
+    const emoji = document.getElementById("emoji");
+
+    // 2) Un contador de cuántas veces intentó apretar "No"
+    let intentos = 0;
+
+    // 3) Esta función mueve el botón "No" a un lugar al azar
+    function escapar() {
+      intentos++;
+
+      // El botón "Sí" crece un poquito en cada intento
+      si.style.transform = "scale(" + (1 + intentos * 0.12) + ")";
+
+      // Sacamos el botón "No" de su lugar para poder moverlo libremente
+      no.style.position = "fixed";
+
+      // Calculamos hasta dónde puede llegar sin salirse de la pantalla
+      const maxX = window.innerWidth - no.offsetWidth - 10;
+      const maxY = window.innerHeight - no.offsetHeight - 10;
+
+      // Elegimos una posición al azar dentro de ese límite
+      no.style.left = Math.random() * maxX + "px";
+      no.style.top = Math.random() * maxY + "px";
+    }
+
+    // 4) Cuándo se activa la función "escapar":
+
+    // En computadora: apenas el mouse pasa por encima
+    no.addEventListener("mouseover", escapar);
+
+    // En celular: apenas lo toca con el dedo
+    no.addEventListener("touchstart", function (e) {
+      e.preventDefault();
+      escapar();
+    });
+
+    // Por si logra hacer clic de alguna forma (teclado, por ejemplo)
+    no.addEventListener("click", escapar);
+
+    // 5) Qué pasa cuando aprieta "Sí"
+    si.addEventListener("click", function () {
+      emoji.textContent = "🥰";
+      pregunta.textContent = "¡Sabía que dirías que sí! 💖";
+      document.querySelector(".botones").style.display = "none";
+      no.style.display = "none";
+    });
+  </script>
+</body>
+</html>
